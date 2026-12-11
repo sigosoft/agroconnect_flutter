@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../utils/invoice_pdf_helper.dart';
 import 'chat_controller.dart';
 import 'package:agroconnect_flutter/l10n/app_localizations.dart';
+import '../utils/app_toast.dart';
 
 class OrdersController extends GetxController {
   final RxList<InvoiceRecord> boughtOrders = <InvoiceRecord>[].obs;
@@ -303,7 +304,7 @@ class OrdersController extends GetxController {
 
       if (response != null && response['status'] == true) {
         Get.back(); // Close summary screen
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.orderConfirmedSuccess,
           snackPosition: SnackPosition.BOTTOM,
@@ -316,7 +317,7 @@ class OrdersController extends GetxController {
         // Refresh orders list to reflect changes
         fetchBoughtOrders();
       } else {
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           l10n.orderConfirmedFailed,
           snackPosition: SnackPosition.BOTTOM,
@@ -328,7 +329,7 @@ class OrdersController extends GetxController {
       }
     } catch (e) {
       final l10n = AppLocalizations.of(Get.context!)!;
-      Get.snackbar(
+      AppToast.show(
         l10n.error,
         'An unexpected error occurred',
         snackPosition: SnackPosition.BOTTOM,
@@ -361,7 +362,7 @@ class OrdersController extends GetxController {
 
       if (response != null && response['status'] == true) {
         Get.back(); // Close DisputeScreen
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.disputeSubmittedSuccess,
           snackPosition: SnackPosition.BOTTOM,
@@ -370,7 +371,7 @@ class OrdersController extends GetxController {
           margin: const EdgeInsets.all(16),
           borderRadius: 12,
         );
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           l10n.disputeSubmittedFailed,
           snackPosition: SnackPosition.BOTTOM,
@@ -382,7 +383,7 @@ class OrdersController extends GetxController {
       }
     } catch (e) {
       final l10n = AppLocalizations.of(Get.context!)!;
-      Get.snackbar(
+      AppToast.show(
         l10n.error,
         'An unexpected error occurred',
         snackPosition: SnackPosition.BOTTOM,
@@ -412,7 +413,7 @@ class OrdersController extends GetxController {
       if (response != null && response['status'] == true) {
         Get.back(); // Close BottomSheet
         fetchBoughtOrders(); // Refresh list to update UI/remove button
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.orderMarkedReceived,
           snackPosition: SnackPosition.BOTTOM,
@@ -426,7 +427,7 @@ class OrdersController extends GetxController {
         if (response != null && response['message'] != null) {
           errMsg = response['message'].toString();
         }
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           errMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -437,7 +438,7 @@ class OrdersController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'An unexpected error occurred',
         snackPosition: SnackPosition.BOTTOM,
@@ -468,7 +469,7 @@ class OrdersController extends GetxController {
       if (response != null && response['status'] == true) {
         Get.back(); // Close BottomSheet
         fetchSellerOrders(); // Refresh list to update UI/remove button
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.orderDispatchedSuccess,
           snackPosition: SnackPosition.BOTTOM,
@@ -482,7 +483,7 @@ class OrdersController extends GetxController {
         if (response != null && response['message'] != null) {
           errMsg = response['message'].toString();
         }
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           errMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -493,7 +494,7 @@ class OrdersController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'An unexpected error occurred',
         snackPosition: SnackPosition.BOTTOM,
@@ -539,7 +540,7 @@ class OrdersController extends GetxController {
       }
 
       if (record == null) {
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           l10n.couldNotFindOrderDetails(actualId),
           snackPosition: SnackPosition.BOTTOM,
@@ -669,7 +670,7 @@ class OrdersController extends GetxController {
         ),
       );
     } catch (e) {
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'An unexpected error occurred while fetching the invoice',
         snackPosition: SnackPosition.BOTTOM,

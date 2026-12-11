@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../main.dart';
 import '../../services/api_service.dart';
 import '../../utils/localization_helper.dart';
+import '../../utils/app_toast.dart';
 
 class RegisterPhoneInputScreen extends StatefulWidget {
   const RegisterPhoneInputScreen({super.key});
@@ -41,7 +42,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
     final phone = _phoneController.text.trim();
     if (phone.isEmpty) {
       final l10n = AppLocalizations.of(context)!;
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterPhoneNumber,
         snackPosition: SnackPosition.BOTTOM,
@@ -57,7 +58,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
         _selectedCountryCode == '+222' || _selectedCountryCode == '222';
     if (!isMauritania && phone.length < 6) {
       final l10n = AppLocalizations.of(context)!;
-      Get.snackbar(
+      AppToast.show(
         l10n.invalidInput,
         l10n.pleaseEnterPhoneNumber,
         snackPosition: SnackPosition.BOTTOM,
@@ -70,7 +71,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
     }
 
     if (isMauritania && phone.length != 8) {
-      Get.snackbar(
+      AppToast.show(
         'Invalid Input',
         'Please enter a valid 8-digit phone number',
         snackPosition: SnackPosition.BOTTOM,
@@ -97,7 +98,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
         if (response != null && response.status) {
           if (mounted) {
             final langCode = Localizations.localeOf(context).languageCode;
-            Get.snackbar(
+            AppToast.show(
               AppLocalizations.of(context)!.success,
               response.getLocalizedMessage(langCode),
               snackPosition: SnackPosition.BOTTOM,
@@ -128,7 +129,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
             }
             String errorMsg =
                 response?.getLocalizedMessage(langCode) ?? 'Failed to send OTP';
-            Get.snackbar(
+            AppToast.show(
               AppLocalizations.of(context)!.error,
               errorMsg,
               snackPosition: SnackPosition.BOTTOM,
@@ -141,7 +142,7 @@ class _RegisterPhoneInputScreenState extends State<RegisterPhoneInputScreen> {
         }
       } catch (e) {
         if (mounted) {
-          Get.snackbar(
+          AppToast.show(
             AppLocalizations.of(context)!.error,
             'An unexpected error occurred',
             snackPosition: SnackPosition.BOTTOM,

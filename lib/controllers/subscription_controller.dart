@@ -2,6 +2,7 @@ import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../services/api_service.dart';
+import '../utils/app_toast.dart';
 
 class SubscriptionController extends GetxController {
   final RxList<dynamic> myPackages = <dynamic>[].obs;
@@ -113,7 +114,7 @@ class SubscriptionController extends GetxController {
             'Server is taking too long to respond. Please try again later.';
       }
 
-      Get.snackbar(
+      AppToast.show(
         'Error',
         errorMsg,
         snackPosition: SnackPosition.BOTTOM,
@@ -219,7 +220,7 @@ class SubscriptionController extends GetxController {
           }
         }
 
-        Get.snackbar(
+        AppToast.show(
           status ? 'Success' : 'Notice',
           message,
           snackPosition: SnackPosition.BOTTOM,

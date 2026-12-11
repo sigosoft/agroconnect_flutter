@@ -7,6 +7,8 @@ import '../../controllers/settings_controller.dart';
 import '../../widgets/common/common_app_bar.dart';
 import '../../widgets/common/common_back_button.dart';
 import '../../utils/app_colors.dart';
+import '../../utils/app_toast.dart';
+import '../../utils/snackbar_helper.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -228,6 +230,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             onPressed: () async {
                               Navigator.of(context).pop(); // Close sheet first
 
+                              // Ask for a final confirmation before the API call
+                              final confirmed = await Get.dialog<bool>(
+                                AlertDialog(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  title: Text(l10n.deleteAccount),
+                                  content: Text(l10n.deleteAccountFinalConfirm),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Get.back(result: false),
+                                      child: Text(l10n.no),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Get.back(result: true),
+                                      child: Text(
+                                        l10n.yes,
+                                        style: const TextStyle(
+                                          color: Colors.red,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                barrierDismissible: false,
+                              );
+                              if (confirmed != true) return;
+
                               final success = await _controller.deleteAccount();
 
                               if (success) {
@@ -235,6 +265,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     await SharedPreferences.getInstance();
                                 await prefs.clear();
                                 Get.offAllNamed('/languageSelection');
+                                AppToast.show(
+                                  l10n.success,
+                                  l10n.accountDeletedSuccessfully,
+                                  backgroundColor: SnackBarHelper.successColor,
+                                );
+                              } else {
+                                AppToast.show(
+                                  l10n.error,
+                                  l10n.accountDeleteFailed,
+                                  backgroundColor: SnackBarHelper.errorColor,
+                                );
                               }
                             },
                             style: ElevatedButton.styleFrom(

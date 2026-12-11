@@ -326,6 +326,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteAccountConfirmation => 'هل أنت متأكد أنك تريد حذف\nحسابك؟';
 
   @override
+  String get accountDeletedSuccessfully => 'تم حذف حسابك بنجاح';
+
+  @override
+  String get accountDeleteFailed => 'تعذر حذف حسابك. يرجى المحاولة مرة أخرى';
+
+  @override
+  String get deleteAccountFinalConfirm =>
+      'هل أنت متأكد؟ سيتم حذف حسابك وبياناتك نهائيًا.';
+
+  @override
   String get delete => 'حذف';
 
   @override
