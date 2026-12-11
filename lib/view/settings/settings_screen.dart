@@ -7,6 +7,8 @@ import '../../controllers/settings_controller.dart';
 import '../../widgets/common/common_app_bar.dart';
 import '../../widgets/common/common_back_button.dart';
 import '../../utils/app_colors.dart';
+import '../../utils/app_toast.dart';
+import '../../utils/snackbar_helper.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -235,6 +237,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     await SharedPreferences.getInstance();
                                 await prefs.clear();
                                 Get.offAllNamed('/languageSelection');
+                                AppToast.show(
+                                  l10n.success,
+                                  l10n.accountDeletedSuccessfully,
+                                  backgroundColor: SnackBarHelper.successColor,
+                                );
+                              } else {
+                                AppToast.show(
+                                  l10n.error,
+                                  l10n.accountDeleteFailed,
+                                  backgroundColor: SnackBarHelper.errorColor,
+                                );
                               }
                             },
                             style: ElevatedButton.styleFrom(

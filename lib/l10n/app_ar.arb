@@ -143,6 +143,8 @@
   "notification": "إشعارات",
   "deleteAccount": "حذف الحساب",
   "deleteAccountConfirmation": "هل أنت متأكد أنك تريد حذف\nحسابك؟",
+  "accountDeletedSuccessfully": "تم حذف حسابك بنجاح",
+  "accountDeleteFailed": "تعذر حذف حسابك. يرجى المحاولة مرة أخرى",
   "delete": "حذف",
   "orders": "الطلبات",
   "bought": "مشتريات",

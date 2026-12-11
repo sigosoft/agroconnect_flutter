@@ -332,6 +332,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Êtes-vous sûr de vouloir supprimer\nvotre compte ?';
 
   @override
+  String get accountDeletedSuccessfully =>
+      'Votre compte a été supprimé avec succès';
+
+  @override
+  String get accountDeleteFailed =>
+      'Impossible de supprimer votre compte. Veuillez réessayer';
+
+  @override
   String get delete => 'Supprimer';
 
   @override
