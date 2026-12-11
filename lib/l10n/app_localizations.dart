@@ -718,6 +718,12 @@ abstract class AppLocalizations {
   /// **'Could not delete your account. Please try again'**
   String get accountDeleteFailed;
 
+  /// No description provided for @deleteAccountFinalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure? Your account and data will be permanently deleted.'**
+  String get deleteAccountFinalConfirm;
+
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:

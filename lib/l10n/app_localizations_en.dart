@@ -337,6 +337,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not delete your account. Please try again';
 
   @override
+  String get deleteAccountFinalConfirm =>
+      'Are you sure? Your account and data will be permanently deleted.';
+
+  @override
   String get delete => 'Delete';
 
   @override

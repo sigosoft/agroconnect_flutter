@@ -145,6 +145,7 @@
   "deleteAccountConfirmation": "هل أنت متأكد أنك تريد حذف\nحسابك؟",
   "accountDeletedSuccessfully": "تم حذف حسابك بنجاح",
   "accountDeleteFailed": "تعذر حذف حسابك. يرجى المحاولة مرة أخرى",
+  "deleteAccountFinalConfirm": "هل أنت متأكد؟ سيتم حذف حسابك وبياناتك نهائيًا.",
   "delete": "حذف",
   "orders": "الطلبات",
   "bought": "مشتريات",
