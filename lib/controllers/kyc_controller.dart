@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'subscription_controller.dart';
 import '../utils/kyc_storage_helper.dart';
 import '../l10n/app_localizations.dart';
+import '../utils/app_toast.dart';
 
 class KycController extends GetxController {
   final nameController = TextEditingController();
@@ -56,7 +57,7 @@ class KycController extends GetxController {
     final l10n = AppLocalizations.of(context)!;
 
     if (nameController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterName,
         snackPosition: SnackPosition.BOTTOM,
@@ -66,7 +67,7 @@ class KycController extends GetxController {
       return;
     }
     if (idNumberController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterIdProof,
         snackPosition: SnackPosition.BOTTOM,
@@ -76,7 +77,7 @@ class KycController extends GetxController {
       return;
     }
     if (addressController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterAddress,
         snackPosition: SnackPosition.BOTTOM,
@@ -86,7 +87,7 @@ class KycController extends GetxController {
       return;
     }
     if (paymentIdController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterPaymentId,
         snackPosition: SnackPosition.BOTTOM,
@@ -116,7 +117,7 @@ class KycController extends GetxController {
         await Future.delayed(const Duration(seconds: 1));
 
         // After success, we might want to update the order status.
-        Get.snackbar(
+        AppToast.show(
           AppLocalizations.of(context)!.success,
           'Payment submitted successfully!',
           snackPosition: SnackPosition.BOTTOM,

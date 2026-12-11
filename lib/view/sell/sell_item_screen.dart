@@ -11,6 +11,7 @@ import 'package:agroconnect_flutter/l10n/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'location_selection_screen.dart';
 import '../../services/api_service.dart';
+import '../../utils/app_toast.dart';
 
 class SellItemScreen extends StatefulWidget {
   const SellItemScreen({super.key});
@@ -347,7 +348,7 @@ class _SellItemScreenState extends State<SellItemScreen> {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        Get.snackbar(
+        AppToast.show(
           'Permission Denied',
           'Location permissions are denied.',
           snackPosition: SnackPosition.BOTTOM,
@@ -361,7 +362,7 @@ class _SellItemScreenState extends State<SellItemScreen> {
     }
 
     if (permission == LocationPermission.deniedForever) {
-      Get.snackbar(
+      AppToast.show(
         'Permission Denied',
         'Location permissions are permanently denied.',
         snackPosition: SnackPosition.BOTTOM,
@@ -382,7 +383,7 @@ class _SellItemScreenState extends State<SellItemScreen> {
       });
     } catch (e) {
       debugPrint('Error getting location: $e');
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'Failed to get location',
         snackPosition: SnackPosition.BOTTOM,

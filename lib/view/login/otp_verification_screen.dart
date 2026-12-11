@@ -2,6 +2,7 @@ import 'package:agroconnect_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../../utils/app_toast.dart';
 
 class LoginOtpVerificationScreen extends StatefulWidget {
   final String phoneNumber;
@@ -56,7 +57,7 @@ class _LoginOtpVerificationScreenState
   void _onContinue() {
     final otp = _otpControllers.map((e) => e.text).join();
     if (otp.length < 6) {
-      Get.snackbar(
+      AppToast.show(
         AppLocalizations.of(context)!.error,
         AppLocalizations.of(context)!.pleaseEnterCompleteOtp,
         snackPosition: SnackPosition.BOTTOM,
@@ -71,7 +72,7 @@ class _LoginOtpVerificationScreenState
       final l10n = AppLocalizations.of(context)!;
       // Complete login - Navigate to home/dashboard
       // TODO: Replace with actual home screen
-      Get.snackbar(
+      AppToast.show(
         l10n.success,
         l10n.loginSuccessful,
         snackPosition: SnackPosition.BOTTOM,

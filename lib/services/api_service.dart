@@ -141,6 +141,8 @@ class ApiService extends get_pkg.GetxService {
             result.data['token'] != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('auth_token', result.data['token']);
+          // A real login replaces any earlier guest session.
+          await prefs.remove('is_guest');
           if (result.data['user'] != null &&
               result.data['user']['id'] != null) {
             await prefs.setString(

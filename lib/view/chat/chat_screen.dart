@@ -11,6 +11,7 @@ import '../../controllers/orders_controller.dart';
 import '../../utils/invoice_pdf_helper.dart';
 import '../orders/order_summary_screen.dart';
 import '../sell/location_selection_screen.dart';
+import '../../utils/app_toast.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -231,7 +232,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           }
                         }
                       } else {
-                        Get.snackbar(
+                        AppToast.show(
                           l10n.error,
                           l10n.couldNotDownloadInvoice,
                           snackPosition: SnackPosition.BOTTOM,
@@ -1044,7 +1045,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 onPressed: () async {
                   final reason = reasonController.text.trim();
                   if (reason.isEmpty) {
-                    Get.snackbar(
+                    AppToast.show(
                       l10n.error,
                       l10n.pleaseEnterReason,
                       snackPosition: SnackPosition.BOTTOM,
@@ -1070,7 +1071,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       setState(() {
                         _isReported = true;
                       });
-                      Get.snackbar(
+                      AppToast.show(
                         l10n.success,
                         l10n.adReported, // Using generic reported success message
                         snackPosition: SnackPosition.BOTTOM,
@@ -1080,7 +1081,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     }
                   } else {
                     if (mounted) {
-                      Get.snackbar(
+                      AppToast.show(
                         l10n.error,
                         l10n.pleaseEnterReason,
                         snackPosition: SnackPosition.BOTTOM,
@@ -1228,7 +1229,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           thread!.id,
                                         );
                                       } else {
-                                        Get.snackbar(
+                                        AppToast.show(
                                           l10n.error,
                                           l10n.failedToGenerateInvoice,
                                           snackPosition: SnackPosition.BOTTOM,
@@ -1459,7 +1460,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           if (priceController.text
                                               .trim()
                                               .isEmpty) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.required,
                                               l10n.pleaseEnterPrice,
                                               snackPosition:
@@ -1475,7 +1476,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                 priceController.text.trim(),
                                               ) ==
                                               null) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.invalidInput,
                                               l10n.validNumericPrice,
                                               snackPosition:
@@ -1491,7 +1492,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           if (quantityController.text
                                               .trim()
                                               .isEmpty) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.required,
                                               l10n.pleaseEnterQuantity,
                                               snackPosition:
@@ -1507,7 +1508,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                 quantityController.text.trim(),
                                               ) ==
                                               null) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.invalidInput,
                                               l10n.validNumericQuantity,
                                               snackPosition:
@@ -1523,7 +1524,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           if (transportController.text
                                               .trim()
                                               .isEmpty) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.required,
                                               l10n.pleaseEnterTransportCost,
                                               snackPosition:
@@ -1539,7 +1540,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                 transportController.text.trim(),
                                               ) ==
                                               null) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.invalidInput,
                                               l10n.validNumericTransport,
                                               snackPosition:
@@ -1555,7 +1556,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           if (deliveryController.text
                                               .trim()
                                               .isEmpty) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.required,
                                               l10n.pleaseEnterDeliveryDuration,
                                               snackPosition:
@@ -1571,7 +1572,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                 deliveryController.text.trim(),
                                               ) ==
                                               null) {
-                                            Get.snackbar(
+                                            AppToast.show(
                                               l10n.invalidInput,
                                               l10n.validNumericDays,
                                               snackPosition:
@@ -1850,7 +1851,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Get.snackbar(
+      AppToast.show(
         'Location Services Disabled',
         'Please enable location services in your settings.',
         snackPosition: SnackPosition.BOTTOM,
@@ -1862,7 +1863,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        Get.snackbar(
+        AppToast.show(
           'Permission Denied',
           'Location permissions are denied.',
           snackPosition: SnackPosition.BOTTOM,
@@ -1872,7 +1873,7 @@ class _ChatScreenState extends State<ChatScreen> {
     }
 
     if (permission == LocationPermission.deniedForever) {
-      Get.snackbar(
+      AppToast.show(
         'Permission Denied',
         'Location permissions are permanently denied, we cannot request permissions.',
         snackPosition: SnackPosition.BOTTOM,
@@ -1891,7 +1892,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
     } catch (e) {
       debugPrint('Error getting location: $e');
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'Failed to get current location',
         snackPosition: SnackPosition.BOTTOM,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/identity_verification_controller.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/app_toast.dart';
 
 class IdentityVerificationScreen extends StatelessWidget {
   const IdentityVerificationScreen({super.key});
@@ -80,7 +81,7 @@ class IdentityVerificationScreen extends StatelessWidget {
                   !controller.isLoading.value
                       ? () async {
                         if (controller.nationalIDProofs.isEmpty) {
-                          Get.snackbar(
+                          AppToast.show(
                             AppLocalizations.of(context)!.required,
                             AppLocalizations.of(
                               context,
@@ -94,7 +95,7 @@ class IdentityVerificationScreen extends StatelessWidget {
                           return;
                         }
                         if (controller.businessCertificates.isEmpty) {
-                          Get.snackbar(
+                          AppToast.show(
                             AppLocalizations.of(context)!.required,
                             AppLocalizations.of(
                               context,
@@ -112,7 +113,7 @@ class IdentityVerificationScreen extends StatelessWidget {
                         if (success) {
                           _showSubmissionPopup(context);
                         } else {
-                          Get.snackbar(
+                          AppToast.show(
                             AppLocalizations.of(context)!.error,
                             AppLocalizations.of(
                               context,
