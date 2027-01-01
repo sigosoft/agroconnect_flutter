@@ -4,6 +4,7 @@ import '../../models/product.dart';
 import '../../controllers/my_ads_controller.dart';
 import '../../controllers/home_controller.dart';
 import 'package:agroconnect_flutter/l10n/app_localizations.dart';
+import '../../utils/app_toast.dart';
 
 class EditItemScreen extends StatefulWidget {
   final Product product;
@@ -49,7 +50,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
   Future<void> _handleUpdate() async {
     final l10n = AppLocalizations.of(context)!;
     if (_nameController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterProductName,
         snackPosition: SnackPosition.BOTTOM,
@@ -61,7 +62,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
       return;
     }
     if (_priceController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterPrice,
         snackPosition: SnackPosition.BOTTOM,
@@ -74,7 +75,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
     }
     if (double.tryParse(_priceController.text.trim()) == null ||
         double.parse(_priceController.text.trim()) <= 0) {
-      Get.snackbar(
+      AppToast.show(
         l10n.invalidInput,
         l10n.validNumericPrice,
         snackPosition: SnackPosition.BOTTOM,
@@ -86,7 +87,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
       return;
     }
     if (_quantityController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterQuantity,
         snackPosition: SnackPosition.BOTTOM,
@@ -99,7 +100,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
     }
     if (double.tryParse(_quantityController.text.trim()) == null ||
         double.parse(_quantityController.text.trim()) <= 0) {
-      Get.snackbar(
+      AppToast.show(
         l10n.invalidInput,
         l10n.validNumericQuantity,
         snackPosition: SnackPosition.BOTTOM,
@@ -111,7 +112,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
       return;
     }
     if (_descriptionController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterDescription,
         snackPosition: SnackPosition.BOTTOM,

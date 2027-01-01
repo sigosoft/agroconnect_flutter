@@ -7,6 +7,7 @@ import '../../controllers/chat_controller.dart';
 import '../../controllers/wishlist_controller.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
+import '../../utils/app_toast.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   const ProductDetailScreen({super.key});
@@ -685,7 +686,7 @@ class ProductDetailScreen extends StatelessWidget {
                         final price = noteController.text.trim();
 
                         if (qty.isEmpty) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.required,
                             l10n.pleaseEnterQuantity,
                             snackPosition: SnackPosition.BOTTOM,
@@ -697,7 +698,7 @@ class ProductDetailScreen extends StatelessWidget {
                           return;
                         }
                         if (double.tryParse(qty) == null) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.invalidInput,
                             l10n.validNumericQuantity,
                             snackPosition: SnackPosition.BOTTOM,
@@ -711,7 +712,7 @@ class ProductDetailScreen extends StatelessWidget {
 
                         if (price.isNotEmpty &&
                             double.tryParse(price) == null) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.invalidInput,
                             l10n.validNumericPrice,
                             snackPosition: SnackPosition.BOTTOM,
@@ -1202,7 +1203,7 @@ void _showReportAdBottomSheet(
                       child: ElevatedButton(
                         onPressed: () async {
                           if (selectedReason.value.isEmpty) {
-                            Get.snackbar(
+                            AppToast.show(
                               'Required',
                               'Please select a reason',
                               snackPosition: SnackPosition.BOTTOM,
@@ -1224,7 +1225,7 @@ void _showReportAdBottomSheet(
                           Get.back();
 
                           if (success) {
-                            Get.snackbar(
+                            AppToast.show(
                               l10n.success,
                               l10n.adReported,
                               snackPosition: SnackPosition.BOTTOM,
@@ -1234,7 +1235,7 @@ void _showReportAdBottomSheet(
                               borderRadius: 12,
                             );
                           } else {
-                            Get.snackbar(
+                            AppToast.show(
                               l10n.error,
                               l10n.failedReport,
                               snackPosition: SnackPosition.BOTTOM,

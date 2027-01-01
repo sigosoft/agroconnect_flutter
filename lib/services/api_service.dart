@@ -141,6 +141,8 @@ class ApiService extends get_pkg.GetxService {
             result.data['token'] != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('auth_token', result.data['token']);
+          // A real login replaces any earlier guest session.
+          await prefs.remove('is_guest');
           if (result.data['user'] != null &&
               result.data['user']['id'] != null) {
             await prefs.setString(
@@ -247,9 +249,6 @@ class ApiService extends get_pkg.GetxService {
     try {
       _logApiCall('getProfile');
       final options = await _getAuthOptions();
-      print(
-        '🔑 Auth token: ${options.headers?['Authorization']?.toString().substring(0, 20)}...',
-      );
       final response = await _dio.get(
         ApiConstants.getProfile,
         options: options,
@@ -712,9 +711,6 @@ class ApiService extends get_pkg.GetxService {
         },
       );
       final options = await _getAuthOptions();
-      print(
-        '🔑 Auth token: ${options.headers?['Authorization']?.toString().substring(0, 20)}...',
-      );
       final response = await _dio.post(
         ApiConstants.buyPackage,
         data: formData,
@@ -1079,7 +1075,6 @@ class ApiService extends get_pkg.GetxService {
     final prefs = await SharedPreferences.getInstance();
     final isGuestMode = prefs.getBool('is_guest') ?? false;
     final token = isGuestMode ? null : prefs.getString('auth_token');
-    print('🔑 [API] Auth Token: Bearer $token (Guest: $isGuestMode)');
     return Options(
       headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );

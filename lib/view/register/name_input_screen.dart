@@ -4,6 +4,7 @@ import 'package:agroconnect_flutter/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart' as dio;
 import '../../services/api_service.dart';
+import '../../utils/app_toast.dart';
 
 class RegisterNameInputScreen extends StatefulWidget {
   final String phoneNumber;
@@ -32,7 +33,7 @@ class _RegisterNameInputScreenState extends State<RegisterNameInputScreen> {
   void _onDone() async {
     final l10n = AppLocalizations.of(context)!;
     if (_nameController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         l10n.required,
         l10n.pleaseEnterName,
         snackPosition: SnackPosition.BOTTOM,
@@ -72,7 +73,7 @@ class _RegisterNameInputScreenState extends State<RegisterNameInputScreen> {
 
           if (!mounted) return;
 
-          Get.snackbar(
+          AppToast.show(
             l10n.success,
             l10n.registrationSuccessful(name),
             snackPosition: SnackPosition.BOTTOM,
@@ -85,7 +86,7 @@ class _RegisterNameInputScreenState extends State<RegisterNameInputScreen> {
         } else {
           // API call failed
           if (!mounted) return;
-          Get.snackbar(
+          AppToast.show(
             l10n.error,
             l10n.failedToSaveProfile,
             snackPosition: SnackPosition.BOTTOM,
@@ -98,7 +99,7 @@ class _RegisterNameInputScreenState extends State<RegisterNameInputScreen> {
       } catch (e) {
         // Handle error
         if (!mounted) return;
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           l10n.errorOccurred,
           snackPosition: SnackPosition.BOTTOM,

@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import 'package:dio/dio.dart' as dio;
 import 'product_controller.dart';
 import '../l10n/app_localizations.dart';
+import '../utils/app_toast.dart';
 
 class MyAdsController extends GetxController {
   final RxList<Product> activeAds = <Product>[].obs;
@@ -165,7 +166,7 @@ class MyAdsController extends GetxController {
     try {
       final l10n = AppLocalizations.of(Get.context!)!;
       print('🔵 [MyAdsController] Deleting ad, ID: $id');
-      Get.snackbar(
+      AppToast.show(
         l10n.processing,
         l10n.deletingAd,
         snackPosition: SnackPosition.BOTTOM,
@@ -181,7 +182,7 @@ class MyAdsController extends GetxController {
       print('📦 [MyAdsController] Delete ad response: $response');
       if (response != null && response['status'] == true) {
         print('✅ [MyAdsController] Success! Refreshing ads list...');
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.adDeletedSuccessfully,
           snackPosition: SnackPosition.BOTTOM,
@@ -202,7 +203,7 @@ class MyAdsController extends GetxController {
             errorMsg = msg.toString();
           }
         }
-        Get.snackbar(
+        AppToast.show(
           'Error',
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -221,7 +222,7 @@ class MyAdsController extends GetxController {
     try {
       final l10n = AppLocalizations.of(Get.context!)!;
       print('🔵 [MyAdsController] Marking as sold, ID: $id');
-      Get.snackbar(
+      AppToast.show(
         l10n.processing,
         l10n.markingAsSold,
         snackPosition: SnackPosition.BOTTOM,
@@ -237,7 +238,7 @@ class MyAdsController extends GetxController {
       print('📦 [MyAdsController] Mark as sold response: $response');
       if (response != null && response['status'] == true) {
         print('✅ [MyAdsController] Success! Refreshing ads list...');
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.adMarkedAsSold,
           snackPosition: SnackPosition.BOTTOM,
@@ -258,7 +259,7 @@ class MyAdsController extends GetxController {
             errorMsg = msg.toString();
           }
         }
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -277,7 +278,7 @@ class MyAdsController extends GetxController {
     try {
       final l10n = AppLocalizations.of(Get.context!)!;
       print('🔵 [MyAdsController] Deactivating ad, ID: $id');
-      Get.snackbar(
+      AppToast.show(
         l10n.processing,
         l10n.deactivatingAd,
         snackPosition: SnackPosition.BOTTOM,
@@ -293,7 +294,7 @@ class MyAdsController extends GetxController {
       print('📦 [MyAdsController] Deactivate ad response: $response');
       if (response != null && response['status'] == true) {
         print('✅ [MyAdsController] Success! Refreshing ads list...');
-        Get.snackbar(
+        AppToast.show(
           l10n.success,
           l10n.adDeactivatedSuccessfully,
           snackPosition: SnackPosition.BOTTOM,
@@ -314,7 +315,7 @@ class MyAdsController extends GetxController {
             errorMsg = msg.toString();
           }
         }
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -382,7 +383,7 @@ class MyAdsController extends GetxController {
           }
         }
 
-        Get.snackbar(
+        AppToast.show(
           l10n.error,
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,

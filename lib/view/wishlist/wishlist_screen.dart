@@ -7,6 +7,7 @@ import '../../controllers/home_controller.dart';
 import '../../controllers/chat_controller.dart';
 import '../../models/product.dart';
 import '../../widgets/product_card.dart';
+import '../../utils/app_toast.dart';
 
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
@@ -423,7 +424,7 @@ class WishlistScreen extends StatelessWidget {
                         final price = noteController.text.trim();
 
                         if (qty.isEmpty) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.required,
                             l10n.pleaseEnterQuantity,
                             snackPosition: SnackPosition.BOTTOM,
@@ -436,7 +437,7 @@ class WishlistScreen extends StatelessWidget {
                         }
                         if (double.tryParse(qty) == null ||
                             double.parse(qty) <= 0) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.invalidInput,
                             l10n.validNumericQuantity,
                             snackPosition: SnackPosition.BOTTOM,
@@ -450,7 +451,7 @@ class WishlistScreen extends StatelessWidget {
                         if (price.isNotEmpty &&
                             (double.tryParse(price) == null ||
                                 double.parse(price) <= 0)) {
-                          Get.snackbar(
+                          AppToast.show(
                             l10n.invalidInput,
                             l10n.validNumericPrice,
                             snackPosition: SnackPosition.BOTTOM,

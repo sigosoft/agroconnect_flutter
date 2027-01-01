@@ -13,6 +13,7 @@ import 'package:dio/dio.dart' as dio;
 import 'package:flutter/scheduler.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import '../utils/pusher_constants.dart';
+import '../utils/app_toast.dart';
 
 class ChatThread {
   final String id;
@@ -1417,7 +1418,7 @@ class ChatController extends GetxController {
         threads.removeWhere((t) => t.id == id);
         threads.refresh();
         Get.back();
-        Get.snackbar(
+        AppToast.show(
           'Success',
           'Chat deleted successfully',
           snackPosition: SnackPosition.BOTTOM,

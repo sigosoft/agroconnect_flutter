@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:agroconnect_flutter/l10n/app_localizations.dart';
 import 'package:agroconnect_flutter/view/wishlist/wishlist_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
@@ -44,7 +47,20 @@ import 'models/product.dart';
 // Localizely config - To be used when implementing Localizely (see LOCALIZELY_SETUP.md)
 // import 'config/localizely_config.dart';
 
-void main() async {
+void main() {
+  // API logs contain personal data and sign-in responses, so release builds
+  // must not write them to the device log.
+  runZoned(
+    _startApp,
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) {
+        if (!kReleaseMode) parent.print(zone, line);
+      },
+    ),
+  );
+}
+
+void _startApp() {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Localizely SDK initialization - To be implemented later (see LOCALIZELY_SETUP.md)

@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import '../../utils/app_toast.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
   final double initialLatitude;
@@ -116,7 +117,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                   });
                   _mapController.move(newCenter, 15);
                 } catch (e) {
-                  Get.snackbar(
+                  AppToast.show(
                     'Error',
                     'Could not get current location',
                     snackPosition: SnackPosition.BOTTOM,

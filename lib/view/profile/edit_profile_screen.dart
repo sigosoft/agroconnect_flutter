@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart' as dio;
 import '../../utils/api_constants.dart';
 import '../../services/api_service.dart';
+import '../../utils/app_toast.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -150,7 +151,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Future<void> _updateProfile() async {
     if (_nameController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         'Required',
         'Please enter your name',
         snackPosition: SnackPosition.BOTTOM,
@@ -162,7 +163,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       return;
     }
     if (_phoneController.text.trim().isEmpty) {
-      Get.snackbar(
+      AppToast.show(
         'Required',
         'Please enter your phone number',
         snackPosition: SnackPosition.BOTTOM,
@@ -175,7 +176,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
     if (_phoneController.text.trim().length < 6 ||
         !RegExp(r'^[0-9]+$').hasMatch(_phoneController.text.trim())) {
-      Get.snackbar(
+      AppToast.show(
         'Invalid Input',
         'Please enter a valid numeric phone number',
         snackPosition: SnackPosition.BOTTOM,
@@ -225,7 +226,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         }
 
         Get.back();
-        Get.snackbar(
+        AppToast.show(
           'Success',
           'Profile Updated Successfully',
           snackPosition: SnackPosition.BOTTOM,
@@ -242,7 +243,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             if (firstError is List) errorMsg = firstError.first;
           }
         }
-        Get.snackbar(
+        AppToast.show(
           'Error',
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,
@@ -253,7 +254,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         );
       }
     } catch (e) {
-      Get.snackbar(
+      AppToast.show(
         'Error',
         'An unexpected error occurred',
         snackPosition: SnackPosition.BOTTOM,

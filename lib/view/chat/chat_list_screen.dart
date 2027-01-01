@@ -6,6 +6,7 @@ import '../../controllers/chat_controller.dart';
 import '../../controllers/home_controller.dart';
 import 'chat_screen.dart';
 import '../../services/api_service.dart';
+import '../../utils/app_toast.dart';
 
 class ChatListScreen extends StatelessWidget {
   const ChatListScreen({super.key});
@@ -503,7 +504,7 @@ class _ChatListItem extends StatelessWidget {
                 onPressed: () async {
                   final reason = reasonController.text.trim();
                   if (reason.isEmpty) {
-                    Get.snackbar(
+                    AppToast.show(
                       l10n.error,
                       l10n.pleaseEnterReason,
                       snackPosition: SnackPosition.BOTTOM,
@@ -522,7 +523,7 @@ class _ChatListItem extends StatelessWidget {
                   );
 
                   if (success) {
-                    Get.snackbar(
+                    AppToast.show(
                       l10n.success,
                       l10n.adReported,
                       snackPosition: SnackPosition.BOTTOM,
@@ -532,7 +533,7 @@ class _ChatListItem extends StatelessWidget {
                       borderRadius: 12,
                     );
                   } else {
-                    Get.snackbar(
+                    AppToast.show(
                       l10n.error,
                       l10n.failedReport,
                       snackPosition: SnackPosition.BOTTOM,
